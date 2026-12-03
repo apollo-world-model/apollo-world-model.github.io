@@ -26,6 +26,14 @@ jobs:
           mkdir _site
           tar -xzf site.tar.gz --directory _site
           test -s _site/index.html
+      - name: Install the project page and its browser assets
+        env:
+          PROJECT_PAGE_URL: https://github.com/apollo-world-model/apollo-world-model.github.io/releases/download/site-2026-12-03-report/project-page.tar.gz
+          PROJECT_PAGE_SHA256: e9604fdafd62ebcd725e260db08b2f9795f95570f37eaf549b3fef8947f3587a
+        run: |
+          curl --fail --location --silent --show-error --retry 3 --output project-page.tar.gz "$PROJECT_PAGE_URL"
+          printf '%s  project-page.tar.gz\n' "$PROJECT_PAGE_SHA256" | sha256sum --check -
+          tar -xzf project-page.tar.gz --directory _site
       - name: Add Google Search Console verification file
         run: |
           printf '%s' 'google-site-verification: googlebfa10ba39f3112e5.html' > _site/googlebfa10ba39f3112e5.html

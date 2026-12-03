@@ -1,0 +1,45 @@
+name: Deploy Apollo World to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'apollo-world-model/apollo-world-model.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify the published site
+        env:
+          ARCHIVE_URL: https://github.com/apollo-world-models/apollo-world-models.github.io/releases/download/site-2026-11-20-loading/site.tar.gz
+          ARCHIVE_SHA256: ce8f254acd3383e7dd3082c2c01bea149f118b55cd3141660de9259e5d7667a6
+        run: |
+          curl --fail --location --silent --show-error --retry 3 --output site.tar.gz "$ARCHIVE_URL"
+          printf '%s  site.tar.gz\n' "$ARCHIVE_SHA256" | sha256sum --check -
+          mkdir _site
+          tar -xzf site.tar.gz --directory _site
+          test -s _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

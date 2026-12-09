@@ -28,8 +28,8 @@ jobs:
           test -s _site/index.html
       - name: Install the project page and its browser assets
         env:
-          PROJECT_PAGE_URL: https://github.com/apollo-world-model/apollo-world-model.github.io/releases/download/site-2026-12-03-apollo-go/project-page.tar.gz
-          PROJECT_PAGE_SHA256: bd7e818f40c27a3419caa97c8ff7ed483cecb74806b516f7ed109b43c6f53d99
+          PROJECT_PAGE_URL: https://github.com/apollo-world-model/apollo-world-model.github.io/releases/download/site-2026-12-09-project-description/project-page.tar.gz
+          PROJECT_PAGE_SHA256: 359dfea89614c0140db32c0a6535e5555a8d984a884dca8056260bebb48c9e72
         run: |
           curl --fail --location --silent --show-error --retry 3 --output project-page.tar.gz "$PROJECT_PAGE_URL"
           printf '%s  project-page.tar.gz\n' "$PROJECT_PAGE_SHA256" | sha256sum --check -

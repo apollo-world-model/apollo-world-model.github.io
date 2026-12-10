@@ -6,8 +6,10 @@ Baidu’s World Model Team developed Apollo World, an agentic multimodal world m
 
 ## Citation
 
+[Download apolloworld.bib](https://apollo-world-model.github.io/apolloworld.bib)
+
 ```bibtex
-@misc{ban2026apolloworldbuildingdriveable,
+@misc{apolloworld,
   title = {Apollo World: Building Driveable Worlds at Scale},
   author = {Chao Ban and Yangyang Chang and Kai Cheng and Yu Guo and
             Baicheng Li and Jixuan Li and Nengjia Li and Shuyuan Li and
@@ -20,7 +22,6 @@ Baidu’s World Model Team developed Apollo World, an agentic multimodal world m
   year = {2026},
   eprint = {2611.36445},
   archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
   url = {https://arxiv.org/abs/2611.36445},
 }
 ```
